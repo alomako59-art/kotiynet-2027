@@ -175,6 +175,16 @@
   .btn-main:hover { filter: brightness(1.08); transform: translateY(-1px); }
   .btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a4b00; }
 
+  .btn-secondary {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid #64748b;
+    color: #cbd5e1;
+    padding: 7px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
   #hud {
     position: absolute;
     top: 12px;
@@ -275,9 +285,9 @@
 
     <div class="section-label">1. Выбери своего кота-хулигана:</div>
     <div class="char-grid">
-      <div class="char-card selected" id="card-tygidyk" onclick="pickCharacter('tygidyk')">
+      <div class="char-card selected" id="card-tygidyk">
         <div class="char-header">
-          <div class="char-avatar"><img src="tygidyk.png" alt="" onerror="this.style.display='none';this.parentNode.innerText='🐭';"></div>
+          <div class="char-avatar" id="av-tygidyk">🐭</div>
           <div>
             <div class="char-name">Тыгыдыков</div>
             <div class="char-role">Спринтер с мышонком</div>
@@ -286,9 +296,9 @@
         <div class="char-perk">⚡ Самый быстрый бег и <b>+25% очков</b> за каждый сброшенный предмет.</div>
       </div>
 
-      <div class="char-card" id="card-lotkov" onclick="pickCharacter('lotkov')">
+      <div class="char-card" id="card-lotkov">
         <div class="char-header">
-          <div class="char-avatar"><img src="lotkov.png" alt="" onerror="this.style.display='none';this.parentNode.innerText='🦆';"></div>
+          <div class="char-avatar" id="av-lotkov">🦆</div>
           <div>
             <div class="char-name">Лотков</div>
             <div class="char-role">Джентльмен с уточкой</div>
@@ -297,9 +307,9 @@
         <div class="char-perk">🤫 Почти не создает шума при беге, а <b>«МЯУ» слышно на полшколы</b>.</div>
       </div>
 
-      <div class="char-card" id="card-kusev" onclick="pickCharacter('kusev')">
+      <div class="char-card" id="card-kusev">
         <div class="char-header">
-          <div class="char-avatar"><img src="kusev.png" alt="" onerror="this.style.display='none';this.parentNode.innerText='🐸';"></div>
+          <div class="char-avatar" id="av-kusev">🐸</div>
           <div>
             <div class="char-name">Кусев</div>
             <div class="char-role">Боевой кот с лягушкой</div>
@@ -311,24 +321,24 @@
 
     <div class="section-label">2. Выбери этаж (Уровень):</div>
     <div class="level-grid">
-      <div class="level-card selected" id="lvl-card-0" onclick="pickLevel(0)">
+      <div class="level-card selected" id="lvl-card-0">
         <div class="level-num">УРОВЕНЬ 1</div>
         <div class="level-title">📚 Кабинеты и Туалет</div>
         <div class="level-enemies">Патруль: Котина Ивановна и сторож Василий Иннокентьевич</div>
       </div>
-      <div class="level-card" id="lvl-card-1" onclick="pickLevel(1)">
+      <div class="level-card" id="lvl-card-1">
         <div class="level-num">УРОВЕНЬ 2</div>
         <div class="level-title">🌭 Ночная Столовая</div>
         <div class="level-enemies">Патруль: Геннадий Петрович и Василий Иннокентьевич</div>
       </div>
-      <div class="level-card" id="lvl-card-2" onclick="pickLevel(2)">
+      <div class="level-card" id="lvl-card-2">
         <div class="level-num">УРОВЕНЬ 3</div>
         <div class="level-title">👑 Кабинет Директора</div>
         <div class="level-enemies">Патруль: Котина Ивановна, Геннадий Петрович и сторож!</div>
       </div>
     </div>
 
-    <button type="button" class="btn-main" onclick="startGameNow()">▶ НАЧАТЬ ПОБЕГ</button>
+    <button type="button" id="btn-start" class="btn-main">▶ НАЧАТЬ ПОБЕГ</button>
   </div>
 
   <!-- ЭКРАН ФИНАЛА УРОВНЯ -->
@@ -337,14 +347,18 @@
     <div class="subtitle" id="end-subtitle">Ты сбежал!</div>
     <div class="stats-box" id="end-stats"></div>
     <div style="display:flex; gap:12px;">
-      <button type="button" id="btn-next" class="btn-main" onclick="nextLevelNow()">➡ СЛЕДУЮЩИЙ УРОВЕНЬ</button>
-      <button type="button" class="btn-main" style="background:#334155; color:#fff; box-shadow:0 5px 0 #1e293b;" onclick="startGameNow()">🔄 ЗАНОВО</button>
+      <button type="button" id="btn-next" class="btn-main">➡ СЛЕДУЮЩИЙ УРОВЕНЬ</button>
+      <button type="button" id="btn-restart" class="btn-main" style="background:#334155; color:#fff; box-shadow:0 5px 0 #1e293b;">🔄 ЗАНОВО</button>
     </div>
-В главное меню
-Ур. 1
-|
-💥 Очки: 0
-|
+    <button type="button" id="btn-menu" class="btn-secondary">В главное меню</button>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-box">
+      <span id="hud-lvl-name" style="color:#2ec4b6;">Ур. 1</span>
+      <span style="color:#475569;">|</span>
+      <span>💥 Очки: <span id="score-val" style="color:#ff9f1c;">0</span></span>
+      <span style="color:#475569;">|</span>
 🪴 Хаос: 0/0
 
 
@@ -356,6 +370,7 @@ WASD / Стрелки — бег • Shift — рывок • Пробел / E �
 🦷 КУСЬ! [Q]
 🔊 МЯУ! [Пробел]
 
+(function() {
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const spriteFiles = {
@@ -370,7 +385,16 @@ const sprites = {};
 const spriteLoaded = {};
 Object.keys(spriteFiles).forEach(function(key) {
 const img = new Image();
-img.onload = function() { spriteLoaded[key] = true; };
+img.onload = function() {
+spriteLoaded[key] = true;
+const avBox = document.getElementById('av-' + key);
+if (avBox) {
+avBox.innerHTML = '';
+const preview = document.createElement('img');
+preview.src = spriteFiles[key];
+avBox.appendChild(preview);
+}
+};
 img.onerror = function() { spriteLoaded[key] = false; };
 img.src = spriteFiles[key];
 sprites[key] = img;
@@ -395,7 +419,7 @@ let meowCooldown = 0;
 let biteCooldown = 0;
 let startTime = 0;
 const keys = {};
-window.pickCharacter = function(charId) {
+function pickCharacter(charId) {
 selectedChar = charId;
 const ids = ['tygidyk', 'lotkov', 'kusev'];
 for (let i = 0; i < ids.length; i++) {
@@ -406,8 +430,8 @@ if (id === charId) el.classList.add('selected');
 else el.classList.remove('selected');
 }
 }
-};
-window.pickLevel = function(lvlIdx) {
+}
+function pickLevel(lvlIdx) {
 currentLevelIdx = lvlIdx;
 for (let idx = 0; idx < 3; idx++) {
 const el = document.getElementById('lvl-card-' + idx);
@@ -416,32 +440,41 @@ if (idx === lvlIdx) el.classList.add('selected');
 else el.classList.remove('selected');
 }
 }
-};
-window.openMainMenu = function() {
+}
+function openMainMenu() {
 gameState = 'menu';
 if (animationId) cancelAnimationFrame(animationId);
 document.getElementById('menu-screen').classList.remove('hidden');
 document.getElementById('end-screen').classList.add('hidden');
 document.getElementById('hud').classList.add('hidden');
 document.getElementById('controls-bar').classList.add('hidden');
-};
-window.startGameNow = function() {
-initAndRunLevel(currentLevelIdx);
-};
-window.nextLevelNow = function() {
+}
+// Привязка всех событий клика без inline-атрибутов
+document.getElementById('card-tygidyk').addEventListener('click', function() { pickCharacter('tygidyk'); });
+document.getElementById('card-lotkov').addEventListener('click', function() { pickCharacter('lotkov'); });
+document.getElementById('card-kusev').addEventListener('click', function() { pickCharacter('kusev'); });
+document.getElementById('lvl-card-0').addEventListener('click', function() { pickLevel(0); });
+document.getElementById('lvl-card-1').addEventListener('click', function() { pickLevel(1); });
+document.getElementById('lvl-card-2').addEventListener('click', function() { pickLevel(2); });
+document.getElementById('btn-start').addEventListener('click', function() { initAndRunLevel(currentLevelIdx); });
+document.getElementById('btn-restart').addEventListener('click', function() { initAndRunLevel(currentLevelIdx); });
+document.getElementById('btn-next').addEventListener('click', function() {
 currentLevelIdx = (currentLevelIdx + 1) % 3;
 initAndRunLevel(currentLevelIdx);
-};
+});
+document.getElementById('btn-menu').addEventListener('click', openMainMenu);
+document.getElementById('meow-btn').addEventListener('click', doMeow);
+document.getElementById('bite-btn').addEventListener('click', doBite);
 window.addEventListener('keydown', function(e) {
 keys[e.code] = true;
 if (gameState === 'playing') {
 if (e.code === 'Space' || e.code === 'KeyE') {
 e.preventDefault();
-window.doMeow();
+doMeow();
 }
 if (e.code === 'KeyQ' && selectedChar === 'kusev') {
 e.preventDefault();
-window.doBite();
+doBite();
 }
 }
 });
@@ -720,7 +753,7 @@ addFloatingText('Погнали тыгыдыкать!', player.x + 25, player.y 
 if (animationId) cancelAnimationFrame(animationId);
 loop();
 }
-window.doMeow = function() {
+function doMeow() {
 if (meowCooldown > 0 || gameState !== 'playing') return;
 meowCooldown = 140;
 noise = Math.min(100, noise + 30);
@@ -738,8 +771,8 @@ en.targetY = player.y;
 addFloatingText(en.drunk ? '❓ Ик... кто мяукнул?!' : '❓ Чё за мяу?!', en.x, en.y - 30, '#ffbf69');
 }
 });
-};
-window.doBite = function() {
+}
+function doBite() {
 if (biteCooldown > 0 || gameState !== 'playing' || selectedChar !== 'kusev') return;
 let targetEnemy = null;
 let minDist = 78;
@@ -761,7 +794,7 @@ score += 150;
 spawnParticles(targetEnemy.x, targetEnemy.y, '#ef476f');
 addFloatingText('🦷 КУСЬ! +150', player.x, player.y - 28, '#ef476f');
 addFloatingText('😵 АЙ, МОЙ ХВОСТ!', targetEnemy.x, targetEnemy.y - 32, '#ffd166');
-};
+}
 function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
 const closestX = Math.max(rx, Math.min(cx, rx + rw));
 const closestY = Math.max(ry, Math.min(cy, ry + rh));
@@ -1188,5 +1221,4 @@ if (gameState === 'playing') {
 animationId = requestAnimationFrame(loop);
 }
 }
-
-
+})();
