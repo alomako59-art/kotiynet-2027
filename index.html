@@ -340,7 +340,6 @@
       <button type="button" id="btn-next" class="btn-main" onclick="nextLevelNow()">➡ СЛЕДУЮЩИЙ УРОВЕНЬ</button>
       <button type="button" class="btn-main" style="background:#334155; color:#fff; box-shadow:0 5px 0 #1e293b;" onclick="startGameNow()">🔄 ЗАНОВО</button>
     </div>
-Используйте код с осторожностью.
 В главное меню
 Ур. 1
 |
@@ -1078,7 +1077,8 @@ ctx.font = '15px sans-serif';
 ctx.fillText('🚪', l.x + l.w / 2, l.y + l.h / 2 + 2);
 });
 // Звуковые волны
-soundWaves.forEach(function(sw) {
+soundWaves.forEach(function(sw
+) {
 ctx.beginPath();
 ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
 ctx.strokeStyle = sw.color;
