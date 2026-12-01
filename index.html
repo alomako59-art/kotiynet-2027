@@ -395,51 +395,53 @@ let meowCooldown = 0;
 let biteCooldown = 0;
 let startTime = 0;
 const keys = {};
-function pickCharacter(charId) {
+window.pickCharacter = function(charId) {
 selectedChar = charId;
-['tygidyk', 'lotkov', 'kusev'].forEach(function(id) {
+const ids = ['tygidyk', 'lotkov', 'kusev'];
+for (let i = 0; i < ids.length; i++) {
+const id = ids[i];
 const el = document.getElementById('card-' + id);
 if (el) {
 if (id === charId) el.classList.add('selected');
 else el.classList.remove('selected');
 }
-});
 }
-function pickLevel(lvlIdx) {
+};
+window.pickLevel = function(lvlIdx) {
 currentLevelIdx = lvlIdx;
-[0, 1, 2].forEach(function(idx) {
+for (let idx = 0; idx < 3; idx++) {
 const el = document.getElementById('lvl-card-' + idx);
 if (el) {
 if (idx === lvlIdx) el.classList.add('selected');
 else el.classList.remove('selected');
 }
-});
 }
-function openMainMenu() {
+};
+window.openMainMenu = function() {
 gameState = 'menu';
 if (animationId) cancelAnimationFrame(animationId);
 document.getElementById('menu-screen').classList.remove('hidden');
 document.getElementById('end-screen').classList.add('hidden');
 document.getElementById('hud').classList.add('hidden');
 document.getElementById('controls-bar').classList.add('hidden');
-}
-function startGameNow() {
+};
+window.startGameNow = function() {
 initAndRunLevel(currentLevelIdx);
-}
-function nextLevelNow() {
+};
+window.nextLevelNow = function() {
 currentLevelIdx = (currentLevelIdx + 1) % 3;
 initAndRunLevel(currentLevelIdx);
-}
+};
 window.addEventListener('keydown', function(e) {
 keys[e.code] = true;
 if (gameState === 'playing') {
 if (e.code === 'Space' || e.code === 'KeyE') {
 e.preventDefault();
-doMeow();
+window.doMeow();
 }
 if (e.code === 'KeyQ' && selectedChar === 'kusev') {
 e.preventDefault();
-doBite();
+window.doBite();
 }
 }
 });
@@ -718,7 +720,7 @@ addFloatingText('Погнали тыгыдыкать!', player.x + 25, player.y 
 if (animationId) cancelAnimationFrame(animationId);
 loop();
 }
-function doMeow() {
+window.doMeow = function() {
 if (meowCooldown > 0 || gameState !== 'playing') return;
 meowCooldown = 140;
 noise = Math.min(100, noise + 30);
@@ -736,8 +738,8 @@ en.targetY = player.y;
 addFloatingText(en.drunk ? '❓ Ик... кто мяукнул?!' : '❓ Чё за мяу?!', en.x, en.y - 30, '#ffbf69');
 }
 });
-}
-function doBite() {
+};
+window.doBite = function() {
 if (biteCooldown > 0 || gameState !== 'playing' || selectedChar !== 'kusev') return;
 let targetEnemy = null;
 let minDist = 78;
@@ -759,7 +761,7 @@ score += 150;
 spawnParticles(targetEnemy.x, targetEnemy.y, '#ef476f');
 addFloatingText('🦷 КУСЬ! +150', player.x, player.y - 28, '#ef476f');
 addFloatingText('😵 АЙ, МОЙ ХВОСТ!', targetEnemy.x, targetEnemy.y - 32, '#ffd166');
-}
+};
 function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
 const closestX = Math.max(rx, Math.min(cx, rx + rw));
 const closestY = Math.max(ry, Math.min(cy, ry + rh));
@@ -1077,8 +1079,7 @@ ctx.font = '15px sans-serif';
 ctx.fillText('🚪', l.x + l.w / 2, l.y + l.h / 2 + 2);
 });
 // Звуковые волны
-soundWaves.forEach(function(sw
-) {
+soundWaves.forEach(function(sw) {
 ctx.beginPath();
 ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
 ctx.strokeStyle = sw.color;
@@ -1187,3 +1188,5 @@ if (gameState === 'playing') {
 animationId = requestAnimationFrame(loop);
 }
 }
+
+
